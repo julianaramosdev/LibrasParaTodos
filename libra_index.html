@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>LibrasLab | Vídeos e imagens dos sinais</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef9f0;
+            color: #1e2a2f;
+            line-height: 1.5;
+            transition: background 0.3s, color 0.2s;
+        }
+
+        body.dark-mode {
+            background: #121212;
+            color: #f0f0f0;
+        }
+        body.dark-mode .card {
+            background: #1e2a2a;
+            color: #f0f0f0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        body.dark-mode header, body.dark-mode footer {
+            background: #0a1a1f;
+        }
+        body.dark-mode .btn-outline {
+            border-color: #ffb347;
+            color: #ffb347;
+        }
+        body.dark-mode .btn-outline:hover {
+            background: #ffb347;
+            color: #121212;
+        }
+
+        header {
+            background: #ffffffcc;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ffb34740;
+        }
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e65c00, #ffb347);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo p {
+            font-size: 0.8rem;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #e65c00;
+            transition: transform 0.2s;
+        }
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        main {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 24px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: #ffecd6;
+            padding: 2rem;
+            border-radius: 48px;
+            transition: background 0.2s;
+        }
+        body.dark-mode .hero {
+            background: #2a2a1c;
+        }
+        .hero h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+        .hero span {
+            color: #e65c00;
+        }
+        .btn-video {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e65c00;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .btn-video:hover {
+            background: #c14a00;
+            transform: scale(1.02);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 2rem 0 1.5rem 0;
+            border-left: 6px solid #ffb347;
+            padding-left: 1rem;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2);
+        }
+        .video-thumb {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            background: #ddd;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 8px 0 4px;
+            line-height: 1.3;
+        }
+        .card-channel {
+            font-size: 0.8rem;
+            color: #e65c00;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .card-dica {
+            font-size: 0.85rem;
+            background: #fff0e0;
+            padding: 8px;
+            border-radius: 20px;
+            margin: 10px 0;
+        }
+        body.dark-mode .card-dica {
+            background: #2e3b2e;
+        }
+        .btn-assistir {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-assistir:hover {
+            background: #cc0000;
+            transform: scale(1.02);
+        }
+        .hand-image {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 60px;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .hand-image img {
+            width: 90%;
+            height: 90%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        .hand-fallback {
+            font-size: 4rem;
+            color: #e65c00;
+        }
+        .card-letter {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+        .card-desc {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin: 8px 0;
+            color: #555;
+        }
+        body.dark-mode .card-desc {
+            color: #ddd;
+        }
+        .btn-audio, .btn-video-small {
+            display: inline-block;
+            background: #ffedd5;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            margin: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #e65c00;
+            border: none;
+            font-weight: 600;
+        }
+        .btn-audio:hover, .btn-video-small:hover {
+            background: #ffb347;
+            color: white;
+        }
+        .movement-tip {
+            font-size: 0.7rem;
+            background: #f0ece4;
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 40px;
+            margin-top: 8px;
+            width: 100%;
+        }
+        .quiz-area {
+            background: #fff5e8;
+            border-radius: 48px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        body.dark-mode .quiz-area {
+            background: #1e2a20;
+        }
+        .quiz-question {
+            font-size: 1.6rem;
+            font-weight: 700;
+        }
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .quiz-opt {
+            background: white;
+            border-radius: 60px;
+            padding: 10px 20px;
+            border: 1px solid #ffb347;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1 0 auto;
+            text-align: center;
+        }
+        .quiz-opt:hover {
+            background: #ffb347;
+            color: white;
+        }
+        .feedback {
+            margin-top: 16px;
+            font-weight: bold;
+        }
+        .next-quiz {
+            background: #e65c00;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #f1e8dd;
+            margin-top: 3rem;
+            border-radius: 32px 32px 0 0;
+        }
+        @media (max-width: 650px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .hand-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="logo">
+            <h1><i class="fas fa-hands"></i> LibrasLab + Vídeos</h1>
+            <p>Movimentos das mãos + vídeos recomendados</p>
+        </div>
+        <div>
+            <button class="theme-toggle" id="darkModeBtn" aria-label="Modo escuro"><i class="fas fa-moon"></i></button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <div class="hero">
+        <h2>Veja o <span>movimento da mão</span> em Libras</h2>
+        <p>Alfabeto, números e uma seleção de vídeos com os verbos e sinais mais usados.</p>
+        <a class="btn-video" href="https://youtu.be/ARX0sl6apCw" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-youtube"></i> Vídeo aula: Alfabeto manual (nova guia)
+        </a>
+    </div>
+
+    <!-- ALFABETO COM IMAGENS -->
+    <div>
+        <div class="section-title"><i class="fas fa-hand-peace"></i> Alfabeto manual (A-Z) · imagem do movimento</div>
+        <div class="cards-grid" id="alphabetContainer"></div>
+    </div>
+
+    <!-- NÚMEROS COM IMAGENS -->
+    <div>
+        <div class="section-title"><i class="fas fa-hashtag"></i> Números em Libras (0-10) · posição da mão</div>
+        <div class="cards-grid" id="numbersContainer"></div>
+    </div>
+
+    <!-- VÍDEOS RECOMENDADOS (SUBSTITUI A SEÇÃO DE PALAVRAS) -->
+    <div>
+        <div class="section-title"><i class="fab fa-youtube"></i> Vídeos recomendados: Verbos e sinais em Libras</div>
+        <div class="cards-grid" id="videosContainer"></div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="quiz-area">
+        <h3><i class="fas fa-brain"></i> Teste seus conhecimentos</h3>
+        <div id="quizGame">
+            <div class="quiz-question" id="quizQuestion">Carregando...</div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <div class="feedback" id="quizFeedback"></div>
+            <button class="next-quiz" id="nextQuizBtn">Próxima pergunta →</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p><i class="fas fa-heart" style="color:#e65c00;"></i> LibrasLab - Aprendizado visual com vídeos e imagens</p>
+    <p style="font-size: 0.75rem;">Dica: os vídeos abrem em nova aba. (Importante: ESTE SITE FAZ PARTE DE UM PROJETO PARA ATIVIDADE UNIVERSITÁRIA)".</p>
+</footer>
+
+<script>
+    // ======================== IMAGENS DAS MÃOS ========================
+    const alphabetImages = {
+        "A": { imgUrl: "imagens/letraA.png", movement: "Punho fechado, polegar sobre os dedos indicador e médio. Mão parada." },
+        "B": { imgUrl: "imagens/letraB.png", movement: "Mão aberta, dedos unidos, polegar dobrado sobre a palma." },
+        "C": { imgUrl: "imagens/letraC.png", movement: "Mão em formato de C, dedos curvados para dentro." },
+        "D": { imgUrl: "imagens/letraD.png", movement: "Indicador estendido, demais dedos fechados, polegar sobre médio e anelar." },
+        "E": { imgUrl: "imagens/letraE.png", movement: "Mão em garra (dedos curvados para baixo), polegar sobre os outros." },
+        "F": { imgUrl: "imagens/letraF.png", movement: "Indicador e polegar formam um círculo, demais dedos estendidos." },
+        "G": { imgUrl: "imagens/letraG.png", movement: "Polegar e indicador estendidos horizontalmente, demais fechados." },
+        "H": { imgUrl: "imagens/letraH.png", movement: "Indicador e médio estendidos juntos, polegar sobre anelar e mínimo." },
+        "I": { imgUrl: "imagens/letraI.png", movement: "Mínimo estendido, outros dedos fechados, polegar sobre eles." },
+        "J": { imgUrl: "imagens/letraJ.png", movement: "Mínimo estendido e traça um 'J' no ar." },
+        "K": { imgUrl: "imagens/letraK.png", movement: "Indicador, médio e polegar estendidos formando K." },
+        "L": { imgUrl: "imagens/letraL.png", movement: "Polegar e indicador em L (90°), demais dedos fechados." },
+        "M": { imgUrl: "imagens/letraM.png", movement: "Três dedos (indicador, médio, anelar) sobre o polegar." },
+        "N": { imgUrl: "imagens/letraN.png", movement: "Dois dedos (indicador e médio) sobre o polegar." },
+        "O": { imgUrl: "imagens/letraO.png", movement: "Dedos todos curvados e unidos, formando um O." },
+        "P": { imgUrl: "imagens/letraP.png", movement: "Indicador e médio estendidos, polegar sobre os dedos." },
+        "Q": { imgUrl: "imagens/letraQ.png", movement: "Polegar e indicador estendidos para baixo, outros fechados." },
+        "R": { imgUrl: "imagens/letraR.png", movement: "Indicador e médio cruzados, polegar sobre os outros." },
+        "S": { imgUrl: "imagens/letraS.png", movement: "Mão fechada com polegar sobre os dedos (formato de S)." },
+        "T": { imgUrl: "imagens/letraT.png", movement: "Polegar entre indicador e médio, mão semi-fechada." },
+        "U": { imgUrl: "imagens/letraU.png", movement: "Indicador e médio estendidos juntos e unidos." },
+        "V": { imgUrl: "imagens/letraV.png", movement: "Indicador e médio em V (vitória), demais fechados." },
+        "W": { imgUrl: "imagens/letraW.png", movement: "Indicador, médio e anelar estendidos formando W." },
+        "X": { imgUrl: "imagens/letraX.png", movement: "Indicador curvado em gancho, polegar sobre os outros." },
+        "Y": { imgUrl: "imagens/letraY.png", movement: "Polegar e mínimo estendidos, demais dedos fechados." },
+        "Z": { imgUrl: "imagens/letraZ.png", movement: "Indicador traça um Z no ar, mão em formato de cobra." }
+    };
+
+    const numberImages = {
+        "0": { imgUrl: "imagens/0.png", movement: "Mão fechada, punho com polegar sobre os dedos." },
+        "1": { imgUrl: "imagens/1.png", movement: "Indicador estendido, demais fechados. Mão estática." },
+        "2": { imgUrl: "imagens/2.png", movement: "Indicador e médio estendidos (V)." },
+        "3": { imgUrl: "imagens/3.png", movement: "Indicador, médio e anelar estendidos." },
+        "4": { imgUrl: "imagens/4.png", movement: "Quatro dedos estendidos, polegar dobrado." },
+        "5": { imgUrl: "imagens/5.png", movement: "Polegar sobre anelar e mínimo, indicador e médio levemente abaixados." },
+        "6": { imgUrl: "imagens/6.png", movement: "Polegar e mínimo estendidos, demais fechados (Y)." },
+        "7": { imgUrl: "imagens/7.png", movement: "Polegar, indicador e médio estendidos, demais dobrados." },
+        "8": { imgUrl: "imagens/8.png", movement: "Polegar e indicador estendidos (pistola), demais fechados." },
+        "9": { imgUrl: "imagens/9.png", movement: "Indicador curvado, polegar sobre os outros dedos." },
+    };
+
+    // ======================== VÍDEOS RECOMENDADOS ========================
+    const videosRecomendados = [
+        {
+            titulo: "MAIS DE 100 VERBOS EM LIBRAS",
+            canal: "Neto Libras",
+            videoUrl: "https://www.youtube.com/watch?v=Tb4Byr4gfRI",  
+            dica: "Dica de ouro: assista os 100 verbos mais usados em Libras",
+            thumb: "https://i.ytimg.com/vi/Tb4Byr4gfRI/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLCBjwQee-Kkr9ifW-YISVXkprCqUg" // Gera automático se tiver ID
+        },
+        {
+            titulo: "50 FRASES EM LIBRAS PARA INICIANTES - LÍNGUA DE SINAIS",
+            canal: "Academia Libras",
+            videoUrl: "https://youtu.be/EqJUqOymHoQ",
+            dica: "Ótimo para começar a se comunicar no dia a dia",
+            thumb: "imagens/50_FRASES_EM_LIBRAS.avif"
+        },
+        {
+            titulo: "ALFABETO MANUAL COMPLETO",
+            canal: "Neto Libras",
+            videoUrl: "https://youtu.be/3CxRNBwT6mYhttps://www.youtube.com/watch?v=1o3RWInA3yM",
+            dica: "Pratique o alfabeto todos os dias",
+            thumb: "https://i.ytimg.com/vi/1o3RWInA3yM/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLBdoO73tgLtavFNCedF9BmI-PO5Xg"
+        },
+        {
+            titulo: "NÚMEROS E QUANTIDADES EM LIBRAS",
+            canal: "LIBRA COM CICI",
+            videoUrl: "https://www.youtube.com/watch?v=iZmQAQah0Q4",
+            dica: "Aprenda números de 0 a 1000",
+            thumb: "https://i.ytimg.com/vi/iZmQAQah0Q4/hqdefault.jpg?sqp=-oaymwEnCOADEI4CSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLASVtxHhrBkecBwk3hN7qyFAb2ZTg"
+        },
+        {
+            titulo: "SAUDAÇÕES E CUMPRIMENTOS",
+            canal: "Centro Universitário",
+            videoUrl: "https://www.youtube.com/watch?v=C_xsrQC52YM&t=2s",
+            dica: "Cumprimente seus amigos surdos",
+            thumb: "https://i.ytimg.com/vi/C_xsrQC52YM/hq720.jpg?sqp=-oaymwFBCNAFEJQDSFryq4qpAzMIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB8AEB-AH-CYAC0AWKAgwIABABGHIgTig1MA8=&rs=AOn4CLB8pBKY8BUzhS4tZRWSwFVF6yjaMw"
+        },
+        {
+            titulo: "SINAIS DE FAMÍLIA EM LIBRAS | LIBRAS PARA INICIANTES",
+            canal: "Instituto Lepee",
+            videoUrl: "https://www.youtube.com/watch?v=sKop9I41JK8",
+            dica: "Aprenda os sinais de mãe, pai, irmão...",
+            thumb: "https://i.ytimg.com/vi/sKop9I41JK8/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLADHy0ameHIytMxYdgMjeCNWlYCbw"
+        }
+    ];
+
+    // Arrays para renderização
+    const alphabetArray = Object.keys(alphabetImages).map(letter => ({
+        letter: letter,
+        desc: alphabetImages[letter].movement,
+        imgUrl: alphabetImages[letter].imgUrl
+    }));
+
+    const numbersArray = Object.keys(numberImages).map(num => ({
+        symbol: num,
+        desc: numberImages[num].movement,
+        imgUrl: numberImages[num].imgUrl
+    }));
+
+    // ========== FUNÇÕES DE RENDER ==========
+    function getHandImage(imgUrl, fallbackIcon) {
+        if(imgUrl && imgUrl !== null && imgUrl !== "") {
+            return `<img src="${imgUrl}" alt="Movimento da mão" loading="lazy">`;
+        } else {
+            return `<i class="fas ${fallbackIcon} hand-fallback"></i>`;
+        }
+    }
+
+    function renderAlphabet() {
+        const container = document.getElementById('alphabetContainer');
+        container.innerHTML = '';
+        alphabetArray.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            let fallbackIcon = "fa-hand-peace";
+            card.innerHTML = `
+                <div class="hand-image">
+                    ${getHandImage(item.imgUrl, fallbackIcon)}
+                </div>
+                <div class="card-letter">${item.letter}</div>
+                <div class="card-desc">✋ ${item.desc}</div>
+                <button class="btn-audio" data-letter="${item.letter}"><i class="fas fa-volume-up"></i> Ouvir letra</button>
+                <div class="movement-tip"><i class="fas fa-hand-peace"></i> Conf. manual</div>
+            `;
+            const audioBtn = card.querySelector('.btn-audio');
+            audioBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                speakText(`Letra ${item.letter} em Libras. Movimento: ${item.desc}`);
+            });
+            container.appendChild(card);
+        });
+    }
+
+    function renderNumbers() {
+        const container = document.getElementById('numbersContainer');
+        container.innerHTML = '';
+        numbersArray.forEach(num => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            let fallbackIcon = "fa-hand-peace";
+            card.innerHTML = `
+                <div class="hand-image">
+                    ${getHandImage(num.imgUrl, fallbackIcon)}
+                </div>
+                <div class="card-letter">${num.symbol}</div>
+                <div class="card-desc">🖐️ ${num.desc}</div>
+                <button class="btn-audio" data-number="${num.symbol}"><i class="fas fa-volume-up"></i> Ouvir número</button>
+                <div class="movement-tip"><i class="fas fa-hands"></i> Sinal numérico</div>
+            `;
+            const audioBtn = card.querySelector('.btn-audio');
+            audioBtn.addEventListener('click', () => speakText(`Número ${num.symbol} em Libras. ${num.desc}`));
+            container.appendChild(card);
+        });
+    }
+
+    function renderVideos() {
+        const container = document.getElementById('videosContainer');
+        container.innerHTML = '';
+        videosRecomendados.forEach(video => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            // Extrai o ID do vídeo para gerar thumb se não tiver thumb própria
+            let thumbUrl = video.thumb;
+            if (!thumbUrl && video.videoUrl) {
+                const match = video.videoUrl.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=)([^&]+)/);
+                if (match && match[1]) {
+                    thumbUrl = `https://img.youtube.com/vi/${match[1]}/mqdefault.jpg`;
+                } else {
+                    thumbUrl = "https://placehold.co/320x180?text=Thumbnail";
+                }
+            }
+            card.innerHTML = `
+                <img class="video-thumb" src="${thumbUrl}" alt="${video.titulo}" loading="lazy" onerror="this.src='https://placehold.co/320x180?text=Erro+thumbnail'">
+                <div class="card-title">${video.titulo}</div>
+                <div class="card-channel"><i class="fab fa-youtube"></i> ${video.canal}</div>
+                <div class="card-dica"><i class="fas fa-lightbulb"></i> ${video.dica}</div>
+                <button class="btn-assistir" data-url="${video.videoUrl}"><i class="fab fa-youtube"></i> Assistir vídeo</button>
+            `;
+            const btn = card.querySelector('.btn-assistir');
+            btn.addEventListener('click', () => {
+                window.open(btn.getAttribute('data-url'), '_blank');
+            });
+            container.appendChild(card);
+        });
+    }
+
+    // Speech
+    function speakText(text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'pt-BR';
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utterance);
+    }
+
+    // ======================== QUIZ ========================
+    let currentQuizQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let selectedOption = false;
+
+    function buildQuizBank() {
+        let bank = [];
+        for(let i=0; i<6; i++) {
+            let randomLetter = alphabetArray[Math.floor(Math.random() * alphabetArray.length)];
+            let correctMovement = randomLetter.desc;
+            let opts = [correctMovement, "Mão fechada com polegar para cima", "Dedos espalmados em leque", "Indicador e anelar estendidos"];
+            opts = opts.slice(0,3);
+            opts.push(correctMovement);
+            // shuffle
+            for(let i=opts.length-1; i>0; i--) {
+                let j = Math.floor(Math.random()*(i+1));
+                [opts[i], opts[j]] = [opts[j], opts[i]];
+            }
+            bank.push({
+                question: `Qual é o movimento correto da mão para a letra "${randomLetter.letter}" em Libras?`,
+                options: opts,
+                correct: correctMovement
+            });
+        }
+        return bank;
+    }
+
+    function loadQuiz() {
+        currentQuizQuestions = buildQuizBank();
+        currentIndex = 0;
+        score = 0;
+        selectedOption = false;
+        displayQuizQuestion();
+    }
+
+    function displayQuizQuestion() {
+        if(currentIndex >= currentQuizQuestions.length) {
+            document.getElementById('quizQuestion').innerHTML = `✨ Fim! Você acertou ${score} de ${currentQuizQuestions.length} ✨<br> Continue revisando as imagens e vídeos.`;
+            document.getElementById('quizOptions').innerHTML = '';
+            document.getElementById('quizFeedback').innerHTML = '<strong>Clique em "Recomeçar" para um novo desafio.</strong>';
+            document.getElementById('nextQuizBtn').innerHTML = '🔄 Recomeçar Quiz';
+            return;
+        }
+        const q = currentQuizQuestions[currentIndex];
+        document.getElementById('quizQuestion').innerHTML = q.question;
+        const optsDiv = document.getElementById('quizOptions');
+        optsDiv.innerHTML = '';
+        q.options.forEach(opt => {
+            const optBtn = document.createElement('div');
+            optBtn.className = 'quiz-opt';
+            optBtn.innerText = opt;
+            optBtn.addEventListener('click', () => {
+                if(selectedOption) return;
+                selectedOption = true;
+                const fb = document.getElementById('quizFeedback');
+                if(opt === q.correct) {
+                    score++;
+                    fb.innerHTML = '✅ Correto! O movimento está correto.';
+                    fb.style.color = '#2e7d32';
+                } else {
+                    fb.innerHTML = `❌ Errado. Movimento correto: "${q.correct}". Analise a imagem!`;
+                    fb.style.color = '#c62828';
+                }
+                document.querySelectorAll('.quiz-opt').forEach(el => { el.style.opacity = '0.6'; el.style.pointerEvents = 'none'; });
+            });
+            optsDiv.appendChild(optBtn);
+        });
+        document.getElementById('quizFeedback').innerHTML = '';
+        selectedOption = false;
+        document.querySelectorAll('.quiz-opt').forEach(el => { el.style.opacity = '1'; el.style.pointerEvents = 'auto'; });
+    }
+
+    function nextQuiz() {
+        if(currentIndex < currentQuizQuestions.length - 1) {
+            currentIndex++;
+            displayQuizQuestion();
+        } else if(currentIndex === currentQuizQuestions.length -1) {
+            currentIndex++;
+            displayQuizQuestion();
+        } else {
+            loadQuiz();
+        }
+    }
+
+    // DARK MODE
+    const darkBtn = document.getElementById('darkModeBtn');
+    darkBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('librasDarkMode', document.body.classList.contains('dark-mode'));
+    });
+    if(localStorage.getItem('librasDarkMode') === 'true') document.body.classList.add('dark-mode');
+
+    // INICIALIZAÇÃO
+    renderAlphabet();
+    renderNumbers();
+    renderVideos();  // nova função para os vídeos
+    loadQuiz();
+    document.getElementById('nextQuizBtn').addEventListener('click', nextQuiz);
+</script>
+</body>
+</html>
